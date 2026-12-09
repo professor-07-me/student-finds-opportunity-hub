@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-chalk font-body text-ink antialiased; }
+  :focus-visible { outline: 2px solid #0E3B2E; outline-offset: 2px; }
+  .on-dark :focus-visible { outline-color: #F0B429; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-wrap px-5 sm:px-8; }
+
+  /* Type scale */
+  .t-display { @apply font-display font-semibold tracking-tight text-[clamp(2.5rem,6vw,4.5rem)] leading-[1.02]; }
+  .t-h1 { @apply font-display font-semibold tracking-tight text-[clamp(2rem,4vw,3rem)] leading-[1.1]; }
+  .t-h2 { @apply font-display font-semibold tracking-tight text-[clamp(1.5rem,2.6vw,2rem)] leading-tight; }
+  .t-h3 { @apply font-display text-lg font-semibold leading-snug; }
+  .t-body-lg { @apply text-lg leading-relaxed text-ink-soft; }
+  .t-body { @apply text-base leading-relaxed; }
+  .t-meta { @apply text-sm text-ink-soft; }
+  .t-label { @apply text-sm font-semibold; }
+
+  /* Buttons */
+  .btn { @apply inline-flex h-11 items-center justify-center gap-2 rounded px-5 text-sm font-semibold transition-colors; }
+  .btn-primary { @apply bg-forest text-chalk hover:bg-forest-700; }
+  .btn-accent { @apply bg-marigold text-forest hover:brightness-95; }
+  .btn-ghost { @apply border border-line bg-transparent text-ink hover:bg-mist; }
+
+  /* Form inputs (16px text avoids iOS zoom) */
+  .field { @apply h-11 w-full rounded border border-line bg-white px-3 text-base text-ink placeholder:text-ink-soft/70 focus:border-forest; }
+
+  /* Chips */
+  .chip { @apply inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold; }
+
+  /* Navigation */
+  .nav-link { @apply border-b-2 border-transparent py-1 text-sm font-semibold text-ink-soft transition-colors hover:text-forest; }
+  .nav-link[aria-current="page"] { @apply border-marigold text-forest; }
+
+  .skip { @apply sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded focus:bg-forest focus:px-4 focus:py-2 focus:text-chalk; }
+}
